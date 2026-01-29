@@ -1,0 +1,43 @@
+server:
+  port: ${DISCOVERY_SERVICE_PORT:8761}
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: discovery-service
+    description: Eureka Service Discovery Server
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  security:
+    user:
+      name: ${EUREKA_ADMIN_USER:admin}
+      password: ${EUREKA_ADMIN_PASSWORD:admin123}
+
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: ${EUREKA_SERVICE_URL:http://localhost:8761/eureka}
+  server:
+    enable-self-preservation: ${EUREKA_SERVER_ENABLE_SELF_PRESERVATION:true}
+    wait-time-in-ms-when-sync-empty: ${EUREKA_SERVER_WAIT_TIME:0}
+    response-cache-update-interval-ms: ${EUREKA_SERVER_RESPONSE_CACHE_UPDATE_INTERVAL:30000}
+    eviction-interval-timer-in-ms: ${EUREKA_SERVER_EVICTION_INTERVAL:60000}
+  instance:
+    hostname: ${EUREKA_INSTANCE_HOSTNAME:localhost}
+    prefer-ip-address: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: ${MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE:health,info,metrics,prometheus}
+  endpoint:
+    health:
+      show-details: ${MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS:when-authorized}
+  metrics:
+    enabled: ${METRICS_ENABLED:true}
