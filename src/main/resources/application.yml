@@ -13,8 +13,8 @@ spring:
 
   security:
     user:
-      name: ${EUREKA_ADMIN_USER:admin}
-      password: ${EUREKA_ADMIN_PASSWORD:admin123}
+      name: ${EUREKA_USERNAME:${EUREKA_ADMIN_USER:admin}}
+      password: ${EUREKA_PASSWORD:${EUREKA_ADMIN_PASSWORD:admin123}}
 
 eureka:
   client:
